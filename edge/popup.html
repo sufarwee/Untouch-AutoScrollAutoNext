@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Untouch Flow</title>
   <link rel="stylesheet" href="popup.css">
 </head>
@@ -11,10 +12,9 @@
     <header class="hdr">
       <div class="brand-wrap">
         <div class="brand">
-          <img src="icons/icon-48.png" class="ico" alt="">
-          <strong>Untouch Flow</strong>
-        </div>
-        <span class="brand-tag">Auto Scroll • Auto Next</span>
+            <img src="icons/icon-192.png" class="ico" alt="">
+            <img src="icons/wordmark.png" class="wordmark" alt="Untouch Flow: auto scroll and next">
+          </div>
       </div>
       <div class="hdr-right">
         <!-- Language Icon Picker (Only Flag/Globe Icon visible, Hover displays Language Name) -->
@@ -44,7 +44,7 @@
       </div>
     </header>
 
-    <button class="donate-btn" id="donateBtn" data-i18n="donateLbl">☕ Donate / Support Developer</button>
+    <button class="donate-btn" id="donateBtn"><svg class="cup" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M7 3v3M11 3v3M15 3v3"/></svg><span data-i18n="donateLbl">Buy me a coffee</span></button>
 
     <!-- Mode Switcher (Modern Minimal Segmented Control, No Icons) -->
     <div class="mode-tabs">
@@ -94,7 +94,7 @@
     <section class="card">
       <div class="row">
         <div class="lbl-wrap">
-          <span class="lbl" data-i18n="zoomLbl">🔍 Manga / Page Zoom</span>
+          <span class="lbl" data-i18n="zoomLbl">Manga / Page Zoom</span>
           <span class="sub-hint" data-i18n="zoomSub">Scale manga to comfortable reading width</span>
         </div>
         <div class="num-wrap zoom-input-wrap">
@@ -139,7 +139,7 @@
     <section class="card hidden" id="readerHelperSec">
       <div class="row">
         <div>
-          <span class="lbl sm" data-i18n="pdfEndLbl">📑 Stop at Page (PDF)</span>
+          <span class="lbl sm" data-i18n="pdfEndLbl">Stop at Page (PDF)</span>
           <div class="sub-hint" data-i18n="pdfEndSub">Pause scrolling when reaching page number (0 = all)</div>
         </div>
         <div class="num-wrap">
@@ -163,8 +163,8 @@
         <span class="lbl sm" data-i18n="autoHideHudLbl">Dim MiniTool on Scroll</span>
         <label class="sw"><input type="checkbox" id="autoHideHud"><span class="sld"></span></label>
       </div>
-      <div class="tgl-item">
-        <span class="lbl sm" data-i18n="urlFallbackLbl">URL Fallback</span>
+      <div class="tgl-item tgl-wide">
+        <div class="lbl-wrap"><span class="lbl sm" data-i18n="urlFallbackLbl">Next-page method 2</span><span class="sub-hint" data-i18n="urlFallbackSub">if Auto-Next fails</span></div>
         <label class="sw"><input type="checkbox" id="urlFallback"><span class="sld"></span></label>
       </div>
     </section>
@@ -215,7 +215,7 @@
     <div class="modal-overlay hidden" id="donateModal">
       <div class="modal-box">
         <div class="modal-hdr">
-          <div class="modal-title">☕ <span data-i18n="donateModalTitle">Support Developer</span></div>
+          <div class="modal-title"><span data-i18n="donateModalTitle">Support Developer</span></div>
           <button class="modal-x" id="closeDonate">✕</button>
         </div>
         <div class="modal-desc" data-i18n="donateDesc">
@@ -223,7 +223,7 @@
         </div>
         <div class="donate-channels">
           <img src="icons/tmn-qr.png" class="tmn-qr" width="220" height="220" alt="PromptPay QR code">
-          <div class="pp-tip">PromptPay (พร้อมเพย์) · ซูฟัรวี ดุลยมาศ</div>
+          <div class="pp-tip" id="ppTip">PromptPay · Sufarwee Dunyamat</div>
           <a href="https://tmn.app.link/fJiav8etm8b" target="_blank" rel="noopener" class="chan-link-btn tmn">
             <span>Donate via TrueMoney</span>
             <span>↗</span>

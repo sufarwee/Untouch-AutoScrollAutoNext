@@ -1,4 +1,4 @@
-<p align="center"><img src="icons/icon-128.png" width="128" height="128" alt="Untouch Flow logo"></p>
+<p align="center"><img src="images/cover.webp" width="520" alt="Untouch Flow, auto scroll and next: no mouse needed for reading manga and blogs"></p>
 
 # Untouch Flow
 
@@ -26,6 +26,15 @@
 
 - **Manga Mode**: เลื่อนต่อเนื่อง หาปุ่ม *ตอนถัดไป* แล้วไปตอนต่อไปเอง
 - **Reader Mode**: สำหรับบล็อก ข่าว เอกสารบนหน้าเว็บ และแชต AI เลื่อนจนสุดแล้วหยุด ไม่เปลี่ยนหน้า และไม่อ่านหรือส่งข้อมูลของคุณไปที่ใด
+
+### 🌟 รองรับ WEBTOON และ MANGA Plus อย่างเป็นทางการ
+Untouch Flow รองรับการเลื่อนอ่านและข้ามไปตอนถัดไปอัตโนมัติบนสองเว็บหลักนี้
+- **WEBTOON** (`webtoons.com`): คอมและมือถือ
+- **MANGA Plus** (`mangaplus.shueisha.co.jp`): ใช้ได้เมื่อหน้าอ่านเป็น**แบบเลื่อนแนวตั้ง** เช่น บนคอม หรือแท็บเล็ตแนวนอน ถ้าจอแคบหรือแนวตั้ง เว็บจะเปลี่ยนเป็นแบบเปิดทีละหน้า ซึ่งยังไม่รองรับ
+
+ทดสอบเพิ่มเติมแล้ว: up-manga, go-mangax, niceoppai
+
+*Untouch Flow ไม่ได้เป็นพันธมิตรกับ WEBTOON หรือ Shueisha และไม่ได้รับการรับรองจากทั้งสองราย ถ้าเว็บเปลี่ยนหน้าตา อาจต้องอัปเดตโปรแกรม*
 
 ### 📥 ดาวน์โหลด
 กด **Code → Download ZIP** บนหน้า GitHub แล้วแตกไฟล์ จะได้โฟลเดอร์ตามแต่ละแพลตฟอร์ม
@@ -114,7 +123,10 @@ Two modes:
 - **Reader Mode** (blogs, news, Medium, documents shown in the page, **AI chats** such as ChatGPT, Gemini, Claude, Copilot, DeepSeek, Kimi, Qwen): scrolls the page or the chat pane (picked automatically), stops at the end, never navigates away. It only scrolls the page for you. It does not read, collect, or send your content anywhere.
 
 **Good to know**
-- **MangaPlus** (`mangaplus.shueisha.co.jp`) is supported: it finds the "To Chapter #N" button and continues automatically.
+- **Official support for WEBTOON** (`webtoons.com`, desktop and mobile) **and MANGA Plus** (`mangaplus.shueisha.co.jp`): auto-scroll and automatic next chapter.
+- **MANGA Plus** needs its **vertical scrolling** reader (desktop, or a tablet in landscape). On narrow or portrait screens the site switches to a page-by-page reader, which is not supported yet.
+- Also tested: up-manga, go-mangax, niceoppai.
+- Untouch Flow is not affiliated with or endorsed by WEBTOON or Shueisha. A site redesign may require an update.
 - **PDF:** only PDFs shown as a web page work (for example the pdf.js viewer at `mozilla.github.io/pdf.js/web/viewer.html`, then use *Open file*). The built-in PDF viewer of Chrome, Brave and Edge is a protected browser page that extensions cannot scroll.
 
 ---

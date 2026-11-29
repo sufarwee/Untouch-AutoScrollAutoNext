@@ -377,6 +377,17 @@
     }
   }
 
+  // "Method 2": add 1 to the chapter number that ENDS the path (chapter-5, ch5, ตอนที่-41).
+  // Anything else (site ids like MangaPlus, sub-chapters like 12-5) returns null rather than guessing.
+  function guessNextUrl(href) {
+    const u = new URL(href);
+    const path = u.pathname.replace(/((?:^|[\/_-])(?:chapter|chap|ch|%e0%b8%95%e0%b8%ad%e0%b8%99(?:%e0%b8%97%e0%b8%b5%e0%b9%88)?)[-_\/]?)(\d+)(?=\/?$|\.html?$)/i,
+      (m, head, n) => head + String(Number(n) + 1).padStart(n.length, '0'));
+    if (path === u.pathname) return null;
+    u.pathname = path;
+    return u.href;
+  }
+
   /** 2. Next Chapter Finder */
   class NextChapterFinder {
     constructor(storage) {
@@ -414,8 +425,17 @@
         return ts;
       }
 
-      // MangaPlus: the next-chapter control is a plain <div> ("To Chapter #003"), chapter ids in the URL are not sequential
+      // Webtoons and MangaPlus keep their next control in a toolbar/end card that is often hidden (0x0),
+      // so these two site rules must not require visibility.
+      if (/(^|\.)webtoons\.com$/.test(location.hostname)) {
+        const a = document.querySelector('a._nextEpisode[href], a.pg_next._nextEpisode');
+        if (a && this.isValid(a)) return a;
+      }
+      // MangaPlus: not a link ("To Chapter #003"), and chapter ids in the URL are not sequential
       if (location.hostname === 'mangaplus.shueisha.co.jp') {
+        // the viewer keeps a hidden 0x0 template copy; only the copy drawn on the last page reacts to a click
+        const btn = [...document.querySelectorAll('[class*="nextChapterBtn"]')].find(el => this.isVisible(el));
+        if (btn) return btn;
         const cur = parseInt((document.querySelector('[class*="chapterTitle"]')?.textContent.match(/#\s*(\d+)/) || [])[1], 10);
         if (cur >= 0) {
           for (const el of document.querySelectorAll('div,a,button')) {
@@ -447,11 +467,8 @@
 
       // 5. URL fallback increment (if enabled in settings)
       if (this.storage.get().enableUrlFallback) {
-        const m = location.href.match(/((?:chapter|chap|ch)[-_/]?)(\d+)/i);
-        if (m) {
-          const u = location.href.replace(m[0], `${m[1]}${parseInt(m[2], 10) + 1}`);
-          if (u !== location.href) return { isUrl: true, href: u };
-        }
+        const href = guessNextUrl(location.href);
+        if (href) return { isUrl: true, href };
       }
       return null;
     }
@@ -564,8 +581,7 @@
           :host { all: initial; }
           .p {
             display: inline-flex; flex-direction: column; align-items: center; gap: 5px; width: 52px;
-            background: rgba(15, 23, 42, 0.94);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            background: #1a1e29;
             border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px;
             padding: 7px 4px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
             user-select: none; -webkit-user-select: none;
@@ -586,40 +602,40 @@
             display: flex; align-items: center; justify-content: center;
             user-select: none; transition: color .15s;
           }
-          .drag-handle:hover { color: #93c5fd; }
+          .drag-handle:hover { color: #4ade80; }
           .dot { width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
-          .dot.act { background: #10b981; box-shadow: 0 0 6px #10b981; animation: pl 1.5s infinite; }
-          .dot.chk { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
-          .dot.cd { background: #8b5cf6; box-shadow: 0 0 6px #8b5cf6; }
-          .dot.end { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+          .dot.act { background: #10b981; animation: pl 1.5s infinite; }
+          .dot.chk { background: #f59e0b; }
+          .dot.cd { background: #ff8a1e; }
+          .dot.end { background: #ef4444; }
           @keyframes pl { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.2)} }
           .t { font-weight: 600; white-space: nowrap; font-size: 9px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-          .s { font-size: 9px; text-align: center; font-weight: 700; color: #93c5fd; background: rgba(255, 255, 255, 0.12); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+          .s { font-size: 9px; text-align: center; font-weight: 600; color: #4ade80; background: rgba(255, 255, 255, 0.12); padding: 1px 5px; border-radius: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
           .bs { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: default; }
           .b {
             background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
             color: #fff; width: 34px; height: 30px; border-radius: 8px; display: flex;
-            align-items: center; justify-content: center; cursor: pointer; font-size: 11px; font-weight: 700;
+            align-items: center; justify-content: center; cursor: pointer; font-size: 11px; font-weight: 600;
           }
           .b:hover { background: rgba(255, 255, 255, 0.22); }
-          .pb { width: 34px; height: 34px; background: #6366f1; border-color: #818cf8; border-radius: 50%; font-size: 11px; }
-          .pb:hover { background: #4f46e5; }
+          .pb { width: 34px; height: 34px; background: linear-gradient(135deg, #187a3a, #0a4420); color: #fff; border-color: #23a352; border-radius: 50%; font-size: 11px; }
+          .pb:hover { filter: brightness(1.2); }
           .zb {
-            width: 34px; height: 26px; padding: 0; font-size: 9px; font-weight: 700; color: #93c5fd;
+            width: 34px; height: 26px; padding: 0; font-size: 9px; font-weight: 600; color: #4ade80;
             background: rgba(255, 255, 255, 0.08); border-radius: 4px;
           }
-          .zb:hover { background: rgba(99, 102, 241, 0.3); border-color: #818cf8; color: #fff; }
+          .zb:hover { background: rgba(34, 197, 94, 0.3); border-color: #22c55e; color: #fff; }
           .cb { background: #ef4444; border: 0; color: #fff; padding: 1px 6px; height: 22px; border-radius: 4px; font-size: 10px; font-weight: 600; cursor: pointer; display: none; }
           .hide-btn {
             background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.20);
             color: #ffffff; padding: 0; width: 34px; height: 24px; border-radius: 8px;
-            font-size: 9px; font-weight: 700; cursor: pointer; white-space: nowrap;
+            font-size: 9px; font-weight: 600; cursor: pointer; white-space: nowrap;
             display: inline-flex; align-items: center; justify-content: center;
-            transition: all .15s ease;
+            transition: background-color .15s, border-color .15s, color .15s;
           }
           .mini {
             display: none; width: 36px; height: 36px; border-radius: 50%;
-            background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(26, 30, 41, 0.96); border: 1px solid rgba(255, 255, 255, 0.3);
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); opacity: 0.85;
             align-items: center; justify-content: center; cursor: grab;
             touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
@@ -637,10 +653,17 @@
           .mini.tip-below::after { bottom: auto; top: calc(100% + 6px); }
           .mini.dragging::after { display: none; }
           .md { width: 10px; height: 10px; border-radius: 50%; background: #94a3b8; }
-          .mini.act .md { background: #10b981; box-shadow: 0 0 6px #10b981; }
+          .mini.act .md { background: #10b981; }
+          @media (pointer: coarse) and (min-width: 600px) and (min-height: 600px) {
+            .p { width: 62px; }
+            .b, .pb, .zb, .hide-btn { width: 44px; }
+            .b, .pb { height: 42px; font-size: 15px; }
+            .zb, .hide-btn { height: 34px; font-size: 12px; }
+            .t, .s { font-size: 11px; }
+            .mini { width: 46px; height: 46px; }
+          }
           .hide-btn:hover {
             background: rgba(239, 68, 68, 0.35); border-color: #ef4444; color: #ffffff;
-            transform: scale(1.02);
           }
         `;
       const mk = (tag, attrs, ...kids) => {
@@ -800,6 +823,7 @@
       // ignore values outside real browser zoom (e.g. 100 meaning percent) that would shrink the HUD to nothing
       if (typeof z === 'number' && z >= 0.25 && z <= 5) this.zf = z;
       let step = this.zf;
+      if (!step && window.matchMedia('(pointer: coarse)').matches) step = 1;
       if (!step) {
         const r = window.outerWidth / window.innerWidth;
         step = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5].find(v => Math.abs(r - v) / v < 0.04) || 1;
