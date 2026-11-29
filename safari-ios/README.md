@@ -10,8 +10,9 @@ Two methods. Pick one.
 
 ## Method 1: Orion (recommended)
 1. Download `untouch-flow-orion.zip` to the iPhone (Files / AirDrop). Do not unzip.
-2. Orion > Extensions > `+` > **Install from File** > pick the zip.
-3. Force-close Orion once, reopen, open a manga page, tap the MiniTool play button.
+2. In Orion Settings, check extensions are enabled. Content Blocker and Block YouTube are recommended on.
+3. Open a manga page, tap `⋯` (bottom right) > Extensions > `+` > **Install from File** > pick the zip > **Add**.
+4. Refresh the page (if nothing appears, force-close Orion and reopen). Check the MiniTool switch is on, then press play in the popup or on the MiniTool.
 
 ## Method 2: Safari + Userscripts
 1. Install **Userscripts** (App Store). Settings > Safari > Extensions > Userscripts: on, "Always Allow on This Website".

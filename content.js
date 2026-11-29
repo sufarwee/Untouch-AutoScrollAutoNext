@@ -797,7 +797,8 @@
 
     fixScale(z) {
       // z = real browser zoom from the background script; without it (userscript) guess from window sizes
-      if (typeof z === 'number' && z > 0) this.zf = z;
+      // ignore values outside real browser zoom (e.g. 100 meaning percent) that would shrink the HUD to nothing
+      if (typeof z === 'number' && z >= 0.25 && z <= 5) this.zf = z;
       let step = this.zf;
       if (!step) {
         const r = window.outerWidth / window.innerWidth;
@@ -1024,6 +1025,8 @@
     }
     bindSPA() {
       const check = () => {
+        // some sites rebuild <body> and drop the HUD
+        if (!this.hud.host.isConnected) (document.body || document.documentElement).appendChild(this.hud.host);
         if (location.href !== this.lastUrl) {
           this.lastUrl = location.href;
           this.subPixelAccumulator = 0;

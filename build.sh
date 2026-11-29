@@ -15,4 +15,6 @@ mkdir -p $M1 $M2
 cp dist/untouch-flow-firefox.zip $M1/untouch-flow-orion.zip
 cp manga-flow-scroller.user.js $M2/
 (cd $M2 && rm -f untouch-flow-safari-userscript.zip && zip -q untouch-flow-safari-userscript.zip manga-flow-scroller.user.js)
-echo "built: chrome/ edge/ firefox/ + dist/*.zip, safari-ios/ userscript"
+mkdir -p android
+cp dist/untouch-flow-chrome.zip android/untouch-flow-android-mises.zip
+echo "built: chrome/ edge/ firefox/ + dist/*.zip, safari-ios/ userscript, android/ zip"

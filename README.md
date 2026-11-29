@@ -1,4 +1,6 @@
-# 🚀 Untouch Flow
+<p align="center"><img src="icons/icon-128.png" width="128" height="128" alt="Untouch Flow logo"></p>
+
+# Untouch Flow
 
 > **Hands-free, buttery-smooth reading in your browser: blogs, manga, feeds, and documents.**  
 > Crafted with **Pure Vanilla JavaScript (Zero Build, Zero Dependencies, <100KB)**.
@@ -8,6 +10,98 @@
 [![60fps Precision](https://img.shields.io/badge/Physics-60fps%20Sub--Pixel-emerald.svg)](content.js)
 [![Universal](https://img.shields.io/badge/Platforms-Chrome%20%7C%20Edge%20%7C%20Firefox%20%7C%20Safari%20iOS%20%7C%20Android-orange.svg)](#-universal-platform-support)
 [![Languages](https://img.shields.io/badge/i18n-13%20Languages-indigo.svg)](#-multilingual-out-of-the-box)
+
+**Author:** Sufarwee Dunyamat AKA SufarweeDeDev — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee
+
+**[🇹🇭 ภาษาไทย](#th)** · **[🇬🇧 English](#en)**
+
+---
+
+<a id="th"></a>
+
+## 🇹🇭 ภาษาไทย
+
+### ทำไมถึงทำโปรแกรมนี้
+ปัจจุบันผู้พัฒนายังไม่พบโปรแกรมที่ **เลื่อนอ่านอัตโนมัติและเปลี่ยนเป็นหน้า/ตอนถัดไปอัตโนมัติ** ได้ในตัวเดียวอย่างที่ต้องการ จึงทำ **Untouch Flow** ขึ้นมา
+
+- **Manga Mode**: เลื่อนต่อเนื่อง หาปุ่ม *ตอนถัดไป* แล้วไปตอนต่อไปเอง
+- **Reader Mode**: สำหรับบล็อก ข่าว เอกสารบนหน้าเว็บ และแชต AI เลื่อนจนสุดแล้วหยุด ไม่เปลี่ยนหน้า และไม่อ่านหรือส่งข้อมูลของคุณไปที่ใด
+
+### 📥 ดาวน์โหลด
+กด **Code → Download ZIP** บนหน้า GitHub แล้วแตกไฟล์ จะได้โฟลเดอร์ตามแต่ละแพลตฟอร์ม
+
+### 💻 PC: Mac / Windows / Linux
+**Chrome** (รวม Brave, Opera, Vivaldi)
+1. เปิด `chrome://extensions`
+2. เปิด **Developer mode**
+3. กด **Load unpacked** แล้วเลือกโฟลเดอร์ `chrome/`
+
+**Microsoft Edge**
+1. เปิด `edge://extensions`
+2. เปิด **Developer mode**
+3. กด **Load unpacked** แล้วเลือกโฟลเดอร์ `edge/`
+
+**Firefox** (140 ขึ้นไป)
+1. เปิด `about:debugging#/runtime/this-firefox`
+2. กด **Load Temporary Add-on...** แล้วเลือก `firefox/manifest.json`
+3. เป็นการติดตั้งชั่วคราว ปิด Firefox แล้วต้องโหลดใหม่
+
+### 🍎 iPhone / iPad
+
+#### วิธีที่ 1 (วิธีหลัก แนะนำ): Orion Browser
+1. ติดตั้ง **Orion** จาก App Store
+2. ดาวน์โหลด [`untouch-flow-orion.zip`](safari-ios/method-1-orion/untouch-flow-orion.zip) ลงเครื่อง **ไม่ต้องแตกไฟล์**
+3. เข้า **Settings** ของ Orion ตรวจว่าเปิดใช้งาน Extension แล้ว และแนะนำให้เปิด **Content Blocker** กับ **Block YouTube** ด้วย
+4. เปิดหน้าเว็บที่จะอ่าน กดปุ่ม **⋯ มุมขวาล่าง** → **Extensions**
+5. กดเครื่องหมาย **+** → **Install from File** → เลือกไฟล์ zip → **Add**
+6. **Refresh** หน้าเว็บ แล้วลองใช้งาน
+
+#### วิธีที่ 2: User Script (Safari + Userscripts)
+1. ติดตั้งแอป **[Userscripts](https://apps.apple.com/app/userscripts/id1463298887)** จาก App Store
+2. ในแอป **Files (ไฟล์)** สร้างโฟลเดอร์ เช่น `scripts` แล้ววางไฟล์ [`manga-flow-scroller.user.js`](manga-flow-scroller.user.js) ไว้ข้างใน
+3. ไปที่ **Settings → Apps → Safari → Extensions → Userscripts** เปิดใช้งาน และอนุญาตเว็บไซต์ (**Always Allow**)
+4. ในแอป Userscripts เลือกโฟลเดอร์ที่สร้างไว้ (**Set Userscripts Directory**)
+5. เปิด Safari กด **aA** หรือไอคอนจิ๊กซอว์ → **Userscripts** ตรวจว่าสคริปต์เปิดอยู่
+6. **Refresh** หน้าเว็บ แล้วกดปุ่ม play บน MiniTool
+
+วิธีนี้มีเฉพาะ MiniTool ไม่มีหน้า popup ของ extension
+
+### 🤖 Android: Mises Browser (ใช้ตัว Chrome extension)
+แนะนำสำหรับแท็บเล็ต ส่วนมือถือ ใช้ Mises Browser เวอร์ชันเก่าก็ได้
+1. ติดตั้ง **Mises Browser**
+2. ดาวน์โหลด [`untouch-flow-android-mises.zip`](android/untouch-flow-android-mises.zip) ลงเครื่อง **ไม่ต้องแตกไฟล์**
+3. เปิดเมนู → **Extensions** (หรือพิมพ์ `chrome://extensions`) แล้วเปิด **Developer mode**
+4. กด **+ (from .zip/.crx/.user.js)** แล้วเลือกไฟล์ zip
+5. **Refresh** หน้าเว็บ แล้วลองใช้งาน
+
+ชื่อเมนูอาจต่างกันเล็กน้อยตามเวอร์ชัน
+
+**ทางเลือกอื่น:** ลอง **Edge Canary** ได้ (รองรับ extension แบบทดลอง ยังไม่ได้ทดสอบกับโปรแกรมนี้อย่างเป็นทางการ)
+
+### ✅ ทุกครั้งที่ใช้งาน
+- สังเกตว่าสวิตช์ **ปุ่ม MiniTool** เปิดอยู่หรือไม่ (กด `Alt + H` บนคีย์บอร์ดก็ได้)
+- กด **Play** ได้ 2 ที่: ปุ่มใหญ่ตรงกลางหน้า popup ของ extension และปุ่มบน **MiniTool** บนหน้าเว็บ
+- ถ้าเพิ่งติดตั้งหรืออัปเดต ให้ **Refresh** หน้าเว็บก่อน
+
+### 🕹️ ปุ่มลัด
+| ปุ่ม | ทำอะไร |
+|---|---|
+| `Space` | เริ่ม / หยุดเลื่อน |
+| `Shift + ↑` / `Shift + ↓` | เพิ่ม / ลดความเร็วครั้งละ 20 px/s |
+| `Alt + H` | แสดง / ซ่อน MiniTool |
+| `Esc` | หยุด |
+
+### ☕ สนับสนุน / 📄 สัญญาอนุญาต
+โปรแกรมนี้ฟรีและเป็นโอเพนซอร์ส สนับสนุนได้ที่ [TrueMoney](https://tmn.app.link/fJiav8etm8b) · สัญญาอนุญาต [Apache 2.0](LICENSE) (ดู [NOTICE](NOTICE) และ [TRADEMARKS.md](TRADEMARKS.md))
+
+---
+
+<a id="en"></a>
+
+## 🇬🇧 English
+
+### Why this exists
+The developer could not find a program that does **both hands-free auto-scrolling and automatic next page/chapter** the way it was needed, so **Untouch Flow** was built.
 
 ---
 
@@ -84,27 +178,49 @@ Reading tall webtoon strips on a 27" or 34" ultrawide monitor is painful because
 
 ## 📱 Universal Platform Support
 
-One codebase, everywhere you read:
+Download first: **Code → Download ZIP** on GitHub, then unzip.
 
-### 💻 Desktop (Chrome, Brave, Edge, Opera, Vivaldi)
-1. Clone or download this repository.
-2. Open `chrome://extensions` or `edge://extensions` or `brave://extensions`.
-3. Toggle **Developer Mode** on.
-4. Click **Load Unpacked** and select this directory. Done!
+### 💻 PC: Mac / Windows / Linux
+- **Chrome** (also Brave, Opera, Vivaldi): open `chrome://extensions` → enable **Developer mode** → **Load unpacked** → select the `chrome/` folder.
+- **Microsoft Edge**: open `edge://extensions` → enable **Developer mode** → **Load unpacked** → select the `edge/` folder.
+- **Firefox** (140+): open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on...** → pick `firefox/manifest.json`. Temporary: load it again after restarting Firefox.
 
-### 🦊 Mozilla Firefox
-Load via `about:debugging#/runtime/this-firefox` ➔ **Load Temporary Add-on...** and pick `manifest.json`.
+### 🍎 iPhone / iPad
 
-### 🍎 iPhone & iPad (Safari via Userscripts)
-1. Install the free **[Userscripts](https://apps.apple.com/app/userscripts/id1463298887)** extension from the App Store.
-2. In the iOS **Files** app, create a folder (e.g. `scripts`) under *On My iPhone / On My iPad* and place [`manga-flow-scroller.user.js`](manga-flow-scroller.user.js) inside it.
-3. Go to iOS **Settings** ➔ **Safari** ➔ **Extensions** ➔ tap **Userscripts** ➔ toggle **On** and set permissions to **Always Allow** on All Websites.
-4. Open Safari, load any webpage, and press **Refresh**.
-5. Tap the **`aA`** or puzzle extension icon (or menu button) beside the address bar ➔ select **Userscripts** ➔ tap **Set Userscripts Directory** ➔ choose the folder created in step 2.
-6. Open any manga site — the Untouch Flow MiniTool will appear and scroll automatically!
+#### Method 1 (primary, recommended): Orion Browser
+1. Install **Orion** from the App Store.
+2. Download [`untouch-flow-orion.zip`](safari-ios/method-1-orion/untouch-flow-orion.zip). **Do not unzip.**
+3. In Orion **Settings**, check that extensions are enabled. Turning on **Content Blocker** and **Block YouTube** is also recommended.
+4. Open the page you want to read, tap **⋯ (bottom right)** → **Extensions**.
+5. Tap **+** → **Install from File** → pick the zip → **Add**.
+6. **Refresh** the page and try it.
 
-### 🤖 Android & Smart TV (Kiwi Browser)
-Install **Kiwi Browser** (which natively supports desktop extensions), open `chrome://extensions`, and load this folder. Perfect for reading on Android tablets or on your TV with an Air Mouse!
+#### Method 2: User Script (Safari + Userscripts)
+1. Install **[Userscripts](https://apps.apple.com/app/userscripts/id1463298887)** from the App Store.
+2. In the **Files** app, create a folder (e.g. `scripts`) and put [`manga-flow-scroller.user.js`](manga-flow-scroller.user.js) in it.
+3. **Settings → Apps → Safari → Extensions → Userscripts**: turn it on and allow websites (**Always Allow**).
+4. In the Userscripts app, choose that folder (**Set Userscripts Directory**).
+5. In Safari tap **aA** or the puzzle icon → **Userscripts** and check the script is on.
+6. **Refresh** the page and tap play on the MiniTool.
+
+This method has the MiniTool only, not the extension popup.
+
+### 🤖 Android: Mises Browser (uses the Chrome extension)
+Recommended for tablets. On phones, an older version of Mises Browser also works.
+1. Install **Mises Browser**.
+2. Download [`untouch-flow-android-mises.zip`](android/untouch-flow-android-mises.zip). **Do not unzip.**
+3. Open the menu → **Extensions** (or type `chrome://extensions`) and enable **Developer mode**.
+4. Tap **+ (from .zip/.crx/.user.js)** and pick the zip.
+5. **Refresh** the page and try it.
+
+Menu labels may differ slightly between versions.
+
+**Alternative:** you can try **Edge Canary** (its extension support is experimental; not formally tested with Untouch Flow).
+
+### ✅ Every Time You Use It
+- Check whether the **MiniTool** switch is on (or press `Alt + H` on a keyboard).
+- **Play** works from two places: the large button in the middle of the extension popup, and the **MiniTool** on the page.
+- After installing or updating, **Refresh** the page first.
 
 ### 🔖 Universal Bookmarklet (Any Device, Zero Install)
 Copy the code inside [`bookmarklet.txt`](bookmarklet.txt), create a browser bookmark, and paste it as the URL. Tap it on any webpage to immediately launch Untouch Flow!
@@ -134,6 +250,9 @@ Switch between 13 languages with zero page reload:
 
 ```text
 Untouch-AutoScrollAutoNext/
+├── chrome/  edge/  firefox/   # Ready-to-load builds (made by build.sh)
+├── android/                   # Zip for Mises Browser (Chrome build)
+├── safari-ios/                # Orion zip and Safari userscript
 ├── manifest.json              # WebExtension Manifest V3
 ├── content.js                 # 60fps Scroller, Auto-Next Detector & MiniTool
 ├── content.css                # Scroller styles
