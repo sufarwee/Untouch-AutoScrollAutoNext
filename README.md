@@ -206,8 +206,6 @@ Untouch-AutoScrollAutoNext/
 ├── manga-flow-scroller.user.js # Standalone script for Safari iOS & Tampermonkey
 ├── bookmarklet.txt            # Zero-install universal bookmarklet
 ├── icons/                     # Vector-crisp multi-resolution icons
-├── INSTALL_GUIDE.md           # Step-by-step installation walkthrough
-├── STORE_SUBMISSION_GUIDE.md  # Official store listing copy & metadata
 ├── README.md                  # You are here (English + Thai)
 └── README_<language>.md       # Short user guides in 14 languages
 ```

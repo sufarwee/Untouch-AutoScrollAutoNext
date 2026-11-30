@@ -8,7 +8,7 @@ promptme-nonupload/
 *-nonupload/
 *.log
 
-# AI assistant files: never publish
+# Local only, never publish
 CLAUDE.md
 CLAUDE.local.md
 AGENTS.md
@@ -16,3 +16,5 @@ GEMINI.md
 .claude/
 .cursor/
 .mcp.json
+INSTALL_GUIDE.md
+STORE_SUBMISSION_GUIDE.md
