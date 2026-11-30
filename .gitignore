@@ -7,3 +7,12 @@ promptme/
 promptme-nonupload/
 *-nonupload/
 *.log
+
+# AI assistant files: never publish
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.mcp.json
