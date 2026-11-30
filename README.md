@@ -30,9 +30,28 @@
 ### 🌟 รองรับ WEBTOON และ MANGA Plus อย่างเป็นทางการ
 Untouch Flow รองรับการเลื่อนอ่านและข้ามไปตอนถัดไปอัตโนมัติบนสองเว็บหลักนี้
 - **WEBTOON** (`webtoons.com`): คอมและมือถือ
-- **MANGA Plus** (`mangaplus.shueisha.co.jp`): ใช้ได้เมื่อหน้าอ่านเป็น**แบบเลื่อนแนวตั้ง** เช่น บนคอม หรือแท็บเล็ตแนวนอน ถ้าจอแคบหรือแนวตั้ง เว็บจะเปลี่ยนเป็นแบบเปิดทีละหน้า ซึ่งยังไม่รองรับ
+- **MANGA Plus** (`mangaplus.shueisha.co.jp`): คอมและมือถือ/แท็บเล็ต
 
+> ⚠️ **หมายเหตุ: ใช้ได้กับหน้าอ่านแบบเลื่อนแนวตั้งเท่านั้น** ยังไม่รองรับการอ่านแบบพลิกหน้า (flip), เลื่อนแนวนอน หรือแบบหนังสือจริง ถ้าเว็บมีปุ่มสลับเป็นแนวตั้ง ให้สลับก่อนกดเล่น
+
+### 🧪 เว็บที่ทดสอบแล้ว
 ทดสอบเพิ่มเติมแล้ว: up-manga, go-mangax, niceoppai
+
+**เว็บต่างประเทศ** (ทดสอบ 30 พ.ย. 2026 บน Chrome แบบ headless จอคอม โดยใช้ตัว userscript ยังไม่ได้ทดสอบผ่านส่วนขยายที่ติดตั้งจริง ตอนที่ต้องล็อกอินหรือซื้อไม่ได้ทดสอบ)
+
+| เว็บ | เลื่อนอัตโนมัติ | ไปตอนถัดไปอัตโนมัติ |
+|---|---|---|
+| comikey.com | ✅ | ✅ |
+| tappytoon.com | ✅ | ❔ เจอปุ่ม Next แต่ยังยืนยันการเปลี่ยนตอนไม่ได้ |
+| creative-comic.tw | ✅ | ❔ เจอปุ่มตอนถัดไป แต่ยังยืนยันการเปลี่ยนตอนไม่ได้ |
+| tapas.io | ✅ | ➖ หน้าเว็บยาวต่อเองเมื่อใกล้สุด ยังไม่ยืนยันการเปลี่ยนตอน |
+| webcomicsapp.com | ✅ | ➖ หน้าเว็บยาวต่อเองเมื่อใกล้สุด ยังไม่ยืนยันการเปลี่ยนตอน |
+| remanga.org | ✅ | ❌ หยุดที่ End of Series |
+| mangalib.me | ✅ | ❌ ยังไปตอนถัดไปไม่สำเร็จ |
+
+**ยังไม่รองรับ (หน้าอ่านแบบพลิกหน้า/แนวนอน):** shonenjumpplus.com, comic-walker.com, ganganonline.com, pocket.shonenmagazine.com, globalcomix.com, reader.mangaplaza.com
+
+**ยังไม่ได้ทดสอบ:** kmanga.kodansha.com (ติดหน้ายืนยันอายุ), bookwalker.com.tw (ทดสอบได้แค่หน้าร้าน ไม่ได้เข้าหน้าอ่าน)
 
 *Untouch Flow ไม่ได้เป็นพันธมิตรกับ WEBTOON หรือ Shueisha และไม่ได้รับการรับรองจากทั้งสองราย ถ้าเว็บเปลี่ยนหน้าตา อาจต้องอัปเดตโปรแกรม*
 
@@ -124,10 +143,27 @@ Two modes:
 
 **Good to know**
 - **Official support for WEBTOON** (`webtoons.com`, desktop and mobile) **and MANGA Plus** (`mangaplus.shueisha.co.jp`): auto-scroll and automatic next chapter.
-- **MANGA Plus** needs its **vertical scrolling** reader (desktop, or a tablet in landscape). On narrow or portrait screens the site switches to a page-by-page reader, which is not supported yet.
-- Also tested: up-manga, go-mangax, niceoppai.
+- **Vertical-scrolling readers only.** Page-flip, horizontal, and book-style readers are not supported. If a site can switch to vertical reading, switch before pressing play.
+- Also tested: up-manga, go-mangax, niceoppai. International sites: see the table below.
 - Untouch Flow is not affiliated with or endorsed by WEBTOON or Shueisha. A site redesign may require an update.
 - **PDF:** only PDFs shown as a web page work (for example the pdf.js viewer at `mozilla.github.io/pdf.js/web/viewer.html`, then use *Open file*). The built-in PDF viewer of Chrome, Brave and Edge is a protected browser page that extensions cannot scroll.
+
+### 🧪 Tested international sites
+Tested 30 Nov 2026 in headless desktop Chrome with the userscript build, not the installed extension. Chapters that need a login or purchase were not tested.
+
+| Site | Auto-scroll | Auto next chapter |
+|---|---|---|
+| comikey.com | ✅ | ✅ |
+| tappytoon.com | ✅ | ❔ Next button found, chapter change not confirmed |
+| creative-comic.tw | ✅ | ❔ Next button found, chapter change not confirmed |
+| tapas.io | ✅ | ➖ page grows by itself near the end, chapter change not confirmed |
+| webcomicsapp.com | ✅ | ➖ page grows by itself near the end, chapter change not confirmed |
+| remanga.org | ✅ | ❌ stops at End of Series |
+| mangalib.me | ✅ | ❌ did not reach the next chapter |
+
+**Not supported (page-flip / horizontal readers):** shonenjumpplus.com, comic-walker.com, ganganonline.com, pocket.shonenmagazine.com, globalcomix.com, reader.mangaplaza.com
+
+**Not tested:** kmanga.kodansha.com (age check), bookwalker.com.tw (store page only, reader not opened)
 
 ---
 

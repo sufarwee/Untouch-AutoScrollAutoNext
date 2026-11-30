@@ -1098,6 +1098,12 @@
           return { t: el, y: el.scrollTop, vh: el.clientHeight, h: el.scrollHeight };
         }
       }
+      // MangaPlus reads inside .zao-surface; on phones/tablets its app banner also makes the window
+      // scroll ~80px, which would be mistaken for the whole chapter.
+      if (location.hostname === 'mangaplus.shueisha.co.jp') {
+        const el = document.querySelector('.zao-surface');
+        if (el && el.scrollHeight > el.clientHeight + 50) return { t: el, y: el.scrollTop, vh: el.clientHeight, h: el.scrollHeight };
+      }
       if (document.documentElement.scrollHeight > window.innerHeight + 10) {
         return {
           t: window,
